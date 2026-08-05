@@ -37,19 +37,22 @@ p {
   font-size: 1.7rem;
 }
 
+.Alive,
+.Dead,
+.unknown {
+  font-weight: bold;
+}
+
 .Alive {
   color: green;
-  font-weight: bold;
 }
 
 .Dead {
   color: red;
-  font-weight: bold;
 }
 
 .unknown {
   color: rgb(136, 136, 27);
-  font-weight: bold;
 }
 
 #loader {
