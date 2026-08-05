@@ -57,3 +57,7 @@ const viewHTML = (srcImage, name, status, genero) => {
 
     div.appendChild(divCart);
 }
+
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = { init, consultaData, validarEstado, showData, viewHTML };
+}
