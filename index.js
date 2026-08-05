@@ -8,9 +8,20 @@ const init = () => {
 
 const consultaData = async () => {
     const respuesta = await fetch("https://rickandmortyapi.com/api/character");
+    if (!respuesta.ok) {
+        throw new Error(`Error en la peticion: ${respuesta.status}`);
+    }
     const data = await respuesta.json();
-    const respuestaData = data.results;
-    return respuestaData;
+    return Array.isArray(data.results) ? data.results : [];
+}
+
+const urlImagenSegura = (url) => {
+    try {
+        const parsed = new URL(url, window.location.href);
+        return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "";
+    } catch {
+        return "";
+    }
 }
 
 // vivo muerto o desconocido 
@@ -22,7 +33,15 @@ const validarEstado = (p, status) => {
 const showData = async () => {
     const loader = document.querySelector('#loader');
     loader.classList.remove('hidden');
-    const data = await consultaData();
+
+    let data = [];
+    try {
+        data = await consultaData();
+    } catch (error) {
+        loader.classList.add('hidden');
+        console.error(error);
+        return;
+    }
 
     setTimeout(() => {
         data.forEach(element => {
@@ -42,13 +61,14 @@ const viewHTML = (srcImage, name, status, genero) => {
 
     divCart.classList.add('cart');
 
-    img.setAttribute("src", srcImage);
-    h1.innerHTML = name;
-    p.innerHTML = "Status: " + status;
+    img.setAttribute("src", urlImagenSegura(srcImage));
+    img.setAttribute("alt", name ?? "");
+    h1.textContent = name ?? "";
+    p.textContent = "Status: " + (status ?? "");
 
     validarEstado(p, status);
 
-    pGender.innerText = "Genero: " + genero;
+    pGender.textContent = "Genero: " + (genero ?? "");
 
     divCart.appendChild(img);
     divCart.appendChild(h1);
