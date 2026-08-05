@@ -70,6 +70,14 @@ p {
     color: #6495ed;
 }
 
+.error {
+    margin: 2rem auto;
+    max-width: 60rem;
+    text-align: center;
+    color: #b00020;
+    font-weight: bold;
+}
+
 .title{
     text-align: center;
     padding: 2rem 0;
